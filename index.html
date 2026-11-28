@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header>
+      <h1>Personal Expense Tracker</h1>
+      <button id="export-btn" class="secondary-btn">Export CSV</button>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- Left Column: Summary & Add Form -->
+      <div class="card">
+        <div class="balance-box">
+          <span>Total Balance</span>
+          <h2 id="balance">₹0.00</h2>
+        </div>
+
+        <div class="inc-exp-container">
+          <div class="box income">
+            <span>Total Income</span>
+            <p id="money-plus">+₹0.00</p>
+          </div>
+          <div class="box expense">
+            <span>Total Expense</span>
+            <p id="money-minus">-₹0.00</p>
+          </div>
+        </div>
+
+        <h3>Add Transaction</h3>
+        <form id="form">
+          <div class="form-row">
+            <div class="form-control">
+              <label for="type">Type</label>
+              <select id="type">
+                <option value="expense">Expense (-)</option>
+                <option value="income">Income (+)</option>
+              </select>
+            </div>
+            <div class="form-control">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="Food">Food & Dining</option>
+                <option value="Travel">Travel & Fuel</option>
+                <option value="Bills">Bills & Utilities</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Salary">Salary / Freelance</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-control">
+            <label for="text">Description</label>
+            <input type="text" id="text" placeholder="e.g., Metro recharge, Lunch, Salary" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-control">
+              <label for="amount">Amount (₹)</label>
+              <input type="number" id="amount" min="1" step="any" placeholder="e.g., 250" required />
+            </div>
+            <div class="form-control">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">Add Transaction</button>
+        </form>
+      </div>
+
+      <!-- Right Column: Chart & History -->
+      <div class="card">
+        <h3>Expense Breakdown</h3>
+        <div class="chart-container">
+          <canvas id="expense-chart"></canvas>
+          <p id="empty-chart-msg">Add an expense to see your category chart.</p>
+        </div>
+
+        <div class="history-header">
+          <h3>Transaction History</h3>
+          <div class="filters">
+            <input type="text" id="search" placeholder="Search..." />
+            <select id="filter-category">
+              <option value="All">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Salary">Salary</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="list" class="list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
